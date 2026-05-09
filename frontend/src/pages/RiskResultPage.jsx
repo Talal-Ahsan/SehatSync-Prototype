@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import api from "../services/api.js";
 
 const cardStyle = {
   backgroundColor: "#ffffff",
@@ -22,11 +24,34 @@ const getLatestRiskResult = () => {
 };
 
 function RiskResultPage() {
+  const [appointmentConfirmation, setAppointmentConfirmation] = useState(null);
+  const [bookingError, setBookingError] = useState("");
+  const [isBooking, setIsBooking] = useState(false);
   const latestRiskResult = getLatestRiskResult();
   const diseaseRiskResults = latestRiskResult?.diseaseRiskResults || [];
   const triageResult = latestRiskResult?.triageResult;
   const recommendedSpecialist = latestRiskResult?.recommendedSpecialist;
   const preventiveRecommendation = latestRiskResult?.preventiveRecommendation;
+
+  const handleBookAppointment = async () => {
+    setBookingError("");
+    setIsBooking(true);
+
+    try {
+      const response = await api.post("/appointments/book", {
+        recommendedSpecialist,
+      });
+
+      setAppointmentConfirmation(response.data);
+    } catch (requestError) {
+      setBookingError(
+        requestError.response?.data?.message ||
+          "Appointment booking failed. Please try again."
+      );
+    } finally {
+      setIsBooking(false);
+    }
+  };
 
   if (!latestRiskResult) {
     return (
@@ -103,12 +128,18 @@ function RiskResultPage() {
 
         {recommendedSpecialist ? (
           <div style={{ marginTop: "16px" }}>
-            <button disabled style={{ cursor: "not-allowed", padding: "12px" }}>
-              Book Recommended Appointment
+            <button
+              disabled={isBooking}
+              onClick={handleBookAppointment}
+              style={{ cursor: "pointer", padding: "12px" }}
+            >
+              {isBooking ? "Booking..." : "Book Recommended Appointment"}
             </button>
-            <p style={{ color: "#475569" }}>
-              Appointment booking will be connected next.
-            </p>
+            {bookingError && (
+              <p style={{ color: "#b91c1c", fontWeight: "600" }}>
+                {bookingError}
+              </p>
+            )}
           </div>
         ) : (
           <p style={{ color: "#475569", marginTop: "16px" }}>
@@ -116,6 +147,34 @@ function RiskResultPage() {
           </p>
         )}
       </section>
+
+      {appointmentConfirmation && (
+        <section style={{ ...cardStyle, marginTop: "24px" }}>
+          <h2>Appointment Confirmation</h2>
+          <p>
+            <strong>Doctor:</strong> {appointmentConfirmation.doctor.fullName}
+          </p>
+          <p>
+            <strong>Specialization:</strong>{" "}
+            {appointmentConfirmation.doctor.specialization}
+          </p>
+          <p>
+            <strong>Date:</strong>{" "}
+            {new Date(
+              appointmentConfirmation.appointment.appointmentDate
+            ).toLocaleDateString()}
+          </p>
+          <p>
+            <strong>Time:</strong>{" "}
+            {appointmentConfirmation.appointment.appointmentTime}
+          </p>
+          <p>
+            <strong>Status:</strong>{" "}
+            {appointmentConfirmation.appointment.appointmentStatus}
+          </p>
+          <Link to="/patient/appointments">View My Appointments</Link>
+        </section>
+      )}
 
       <div style={{ display: "flex", gap: "16px", marginTop: "24px" }}>
         <Link to="/patient/dashboard">Back to Patient Dashboard</Link>
