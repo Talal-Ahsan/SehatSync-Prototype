@@ -1,5 +1,14 @@
+import mongoose from "mongoose";
+
 const connectDB = async () => {
-  console.log("MongoDB connection will be configured in a future task.");
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("MongoDB connected successfully");
+  } catch (error) {
+    console.error("MongoDB connection failed");
+    console.error(error.message);
+    process.exit(1);
+  }
 };
 
 export default connectDB;
