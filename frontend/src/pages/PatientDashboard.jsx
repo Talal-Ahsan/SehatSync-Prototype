@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const cardStyle = {
   backgroundColor: "#ffffff",
@@ -8,9 +9,28 @@ const cardStyle = {
 };
 
 function PatientDashboard() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.clear();
+    navigate("/login");
+  };
+
   return (
     <main style={{ maxWidth: "900px", margin: "0 auto", padding: "48px 32px" }}>
-      <h1>Patient Dashboard</h1>
+      <div
+        style={{
+          alignItems: "center",
+          display: "flex",
+          justifyContent: "space-between",
+          gap: "16px",
+        }}
+      >
+        <h1>Patient Dashboard</h1>
+        <button onClick={handleLogout} style={{ cursor: "pointer", padding: "10px 14px" }}>
+          Logout
+        </button>
+      </div>
       <p style={{ color: "#475569" }}>
         View health actions and continue the prototype patient workflow.
       </p>
