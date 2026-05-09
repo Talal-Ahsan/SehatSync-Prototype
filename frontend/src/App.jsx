@@ -1,4 +1,5 @@
 import { Link, Route, Routes } from "react-router-dom";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import DoctorDashboard from "./pages/DoctorDashboard.jsx";
 import LandingPage from "./pages/LandingPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
@@ -78,11 +79,46 @@ function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/patient/dashboard" element={<PatientDashboard />} />
-        <Route path="/patient/assessment" element={<RiskAssessmentForm />} />
-        <Route path="/patient/result" element={<RiskResultPage />} />
-        <Route path="/doctor/dashboard" element={<DoctorDashboard />} />
-        <Route path="/patient/appointments" element={<MyAppointments />} />
+        <Route
+          path="/patient/dashboard"
+          element={
+            <ProtectedRoute requiredRole="patient">
+              <PatientDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/patient/assessment"
+          element={
+            <ProtectedRoute requiredRole="patient">
+              <RiskAssessmentForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/patient/result"
+          element={
+            <ProtectedRoute requiredRole="patient">
+              <RiskResultPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/doctor/dashboard"
+          element={
+            <ProtectedRoute requiredRole="doctor">
+              <DoctorDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/patient/appointments"
+          element={
+            <ProtectedRoute requiredRole="patient">
+              <MyAppointments />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </div>
   );
