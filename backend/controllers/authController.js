@@ -50,6 +50,7 @@ export const register = async (req, res) => {
     }
 
     const normalizedEmail = email.toLowerCase().trim();
+    const normalizedPhoneNumber = phoneNumber?.trim() || undefined;
     const existingUser = await User.findOne({ email: normalizedEmail });
 
     if (existingUser) {
@@ -63,7 +64,7 @@ export const register = async (req, res) => {
     const user = await User.create({
       fullName,
       email: normalizedEmail,
-      phoneNumber,
+      phoneNumber: normalizedPhoneNumber,
       passwordHash,
       role,
       languagePreference,
@@ -77,7 +78,7 @@ export const register = async (req, res) => {
         location,
         contactDetails: {
           email: normalizedEmail,
-          phoneNumber,
+          phoneNumber: normalizedPhoneNumber,
         },
         medicalHistory: [],
       });

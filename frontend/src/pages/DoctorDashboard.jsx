@@ -17,7 +17,13 @@ function DoctorDashboard() {
     const fetchHighRiskCases = async () => {
       const token = localStorage.getItem("token");
       const savedUser = localStorage.getItem("user");
-      const user = savedUser ? JSON.parse(savedUser) : null;
+      let user = null;
+
+      try {
+        user = savedUser ? JSON.parse(savedUser) : null;
+      } catch (error) {
+        localStorage.removeItem("user");
+      }
 
       if (!token || user?.role !== "doctor") {
         setError("Doctor login is required to view high-risk cases.");
