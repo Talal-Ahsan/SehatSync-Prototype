@@ -46,7 +46,7 @@ function PatientDashboard() {
         <div style={cardStyle}>
           <h2>Risk Assessment</h2>
           <p>Submit symptoms and health indicators.</p>
-          <Link to="/patient/assessment">Start assessment</Link>
+          <Link to="/patient/assessment">Start Risk Assessment</Link>
         </div>
         <div style={cardStyle}>
           <h2>Latest Result</h2>
