@@ -2,11 +2,16 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../services/api.js";
 
-const cardStyle = {
-  backgroundColor: "#ffffff",
-  border: "1px solid #e2e8f0",
-  borderRadius: "8px",
-  padding: "20px",
+const getBadgeClass = (riskTier) => {
+  if (riskTier === "High") {
+    return "badge badge-high";
+  }
+
+  if (riskTier === "Medium") {
+    return "badge badge-medium";
+  }
+
+  return "badge badge-low";
 };
 
 const getLatestRiskResult = () => {
@@ -55,42 +60,40 @@ function RiskResultPage() {
 
   if (!latestRiskResult) {
     return (
-      <main
-        style={{ maxWidth: "800px", margin: "0 auto", padding: "48px 32px" }}
-      >
-        <h1>Risk Result</h1>
-        <p style={{ color: "#475569" }}>
-          No risk assessment result found yet.
-        </p>
-        <Link to="/patient/assessment">Start Risk Assessment</Link>
+      <main className="page page-narrow">
+        <section className="card">
+          <h1 className="page-title">Risk Result</h1>
+          <p className="page-subtitle">No risk assessment result found yet.</p>
+          <div className="actions">
+            <Link className="btn" to="/patient/assessment">
+              Start Risk Assessment
+            </Link>
+          </div>
+        </section>
       </main>
     );
   }
 
   return (
-    <main style={{ maxWidth: "800px", margin: "0 auto", padding: "48px 32px" }}>
-      <h1>Risk Result</h1>
-      <p style={{ color: "#475569" }}>
-        Review your prototype disease risk results and triage recommendation.
-      </p>
+    <main className="page">
+      <div className="page-header">
+        <p className="eyebrow">Risk Report</p>
+        <h1 className="page-title">Risk Result</h1>
+        <p className="page-subtitle">
+          Review your prototype disease risk results and triage recommendation.
+        </p>
+      </div>
 
-      <section
-        style={{
-          display: "grid",
-          gap: "16px",
-          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-          marginTop: "24px",
-        }}
-      >
+      <section className="grid grid-3">
         {diseaseRiskResults.map((riskResult) => (
-          <article key={riskResult.diseaseName} style={cardStyle}>
+          <article key={riskResult.diseaseName} className="card">
             <h2>{riskResult.diseaseName}</h2>
-            <p style={{ fontSize: "28px", fontWeight: "700", margin: "8px 0" }}>
+            <p className="metric-value">
               {riskResult.riskPercentage}%
             </p>
-            <p>
-              <strong>Risk Tier:</strong> {riskResult.riskTier}
-            </p>
+            <span className={getBadgeClass(riskResult.riskTier)}>
+              {riskResult.riskTier}
+            </span>
             <p>
               <strong>Main Risk Factors:</strong>
             </p>
@@ -101,13 +104,13 @@ function RiskResultPage() {
                 ))}
               </ul>
             ) : (
-              <p style={{ color: "#475569" }}>No major risk factors listed.</p>
+              <p className="muted">No major risk factors listed.</p>
             )}
           </article>
         ))}
       </section>
 
-      <section style={{ ...cardStyle, marginTop: "24px" }}>
+      <section className="card" style={{ marginTop: "24px" }}>
         <h2>Triage Result</h2>
         <p>
           <strong>Symptom Category:</strong>{" "}
@@ -131,25 +134,20 @@ function RiskResultPage() {
             <button
               disabled={isBooking}
               onClick={handleBookAppointment}
-              style={{ cursor: "pointer", padding: "12px" }}
             >
               {isBooking ? "Booking..." : "Book Recommended Appointment"}
             </button>
             {bookingError && (
-              <p style={{ color: "#b91c1c", fontWeight: "600" }}>
-                {bookingError}
-              </p>
+              <p className="alert-error">{bookingError}</p>
             )}
           </div>
         ) : (
-          <p style={{ color: "#475569", marginTop: "16px" }}>
-            {preventiveRecommendation}
-          </p>
+          <p className="muted" style={{ marginTop: "16px" }}>{preventiveRecommendation}</p>
         )}
       </section>
 
       {appointmentConfirmation && (
-        <section style={{ ...cardStyle, marginTop: "24px" }}>
+        <section className="card" style={{ marginTop: "24px" }}>
           <h2>Appointment Confirmation</h2>
           <p>
             <strong>Doctor:</strong> {appointmentConfirmation.doctor.fullName}
@@ -170,15 +168,23 @@ function RiskResultPage() {
           </p>
           <p>
             <strong>Status:</strong>{" "}
-            {appointmentConfirmation.appointment.appointmentStatus}
+            <span className="badge badge-low">
+              {appointmentConfirmation.appointment.appointmentStatus}
+            </span>
           </p>
-          <Link to="/patient/appointments">View My Appointments</Link>
+          <Link className="btn btn-secondary" to="/patient/appointments">
+            View My Appointments
+          </Link>
         </section>
       )}
 
-      <div style={{ display: "flex", gap: "16px", marginTop: "24px" }}>
-        <Link to="/patient/dashboard">Back to Patient Dashboard</Link>
-        <Link to="/patient/assessment">Run another assessment</Link>
+      <div className="actions">
+        <Link className="btn btn-secondary" to="/patient/dashboard">
+          Back to Patient Dashboard
+        </Link>
+        <Link className="btn" to="/patient/assessment">
+          Run another assessment
+        </Link>
       </div>
     </main>
   );

@@ -1,47 +1,56 @@
 import { Link } from "react-router-dom";
 
-const buttonStyle = {
-  backgroundColor: "#0f766e",
-  border: "none",
-  borderRadius: "6px",
-  color: "#ffffff",
-  cursor: "pointer",
-  display: "inline-block",
-  fontWeight: "600",
-  padding: "12px 18px",
-  textDecoration: "none",
-};
-
 function LandingPage() {
   return (
-    <main style={{ padding: "48px 32px" }}>
-      <section style={{ maxWidth: "900px", margin: "0 auto" }}>
-        <p style={{ color: "#0f766e", fontWeight: "700" }}>
-          University FYP Prototype
-        </p>
-        <h1 style={{ fontSize: "40px", marginBottom: "16px" }}>
-          SehatSync Prototype
-        </h1>
-        <p style={{ color: "#475569", fontSize: "18px", lineHeight: "1.6" }}>
-          A simple healthcare workflow for patient risk assessment, specialist
-          recommendation, appointment booking, and doctor case review.
-        </p>
+    <main className="page">
+      <section className="hero">
+        <div>
+          <p className="eyebrow">University FYP Prototype</p>
+          <h1 className="page-title">SehatSync Prototype</h1>
+          <p className="page-subtitle">
+            A clean healthcare workflow for patient symptom intake, AI-driven
+            rule-based risk assessment, specialist recommendation, appointment
+            flow, and doctor high-risk queue review.
+          </p>
+          <div className="actions">
+            <Link className="btn" to="/login">
+              Login
+            </Link>
+            <Link className="btn btn-secondary" to="/register">
+              Register Patient
+            </Link>
+          </div>
+        </div>
 
-        <div style={{ display: "flex", gap: "12px", marginTop: "28px" }}>
-          <Link to="/login" style={buttonStyle}>
-            Login
-          </Link>
-          <Link
-            to="/register"
-            style={{
-              ...buttonStyle,
-              backgroundColor: "#ffffff",
-              color: "#0f766e",
-              border: "1px solid #0f766e",
-            }}
-          >
-            Register
-          </Link>
+        <div className="hero-panel">
+          <p className="eyebrow">30% Working Demo</p>
+          <h2 className="section-title">Clinical Prototype Flow</h2>
+          <div className="grid" style={{ marginTop: "18px" }}>
+            <div className="card-muted">
+              <strong>AI-driven risk assessment</strong>
+              <p className="muted">
+                Rule-based placeholder engine for a university demonstration.
+              </p>
+            </div>
+            <div className="card-muted">
+              <strong>Disease-specific prediction</strong>
+              <p className="muted">
+                Separate cardiovascular, hypertension, and diabetes risk cards.
+              </p>
+            </div>
+            <div className="card-muted">
+              <strong>Specialist recommendation</strong>
+              <p className="muted">
+                Triage directs high-risk patients to an appropriate specialist.
+              </p>
+            </div>
+            <div className="card-muted">
+              <strong>Appointment flow</strong>
+              <p className="muted">
+                Patients can book a prototype appointment with seeded doctors.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     </main>

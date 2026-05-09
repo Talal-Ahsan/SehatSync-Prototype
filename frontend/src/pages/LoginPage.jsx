@@ -54,52 +54,48 @@ function LoginPage() {
   };
 
   return (
-    <main style={{ maxWidth: "520px", margin: "0 auto", padding: "48px 32px" }}>
-      <h1>Login</h1>
-      <p style={{ color: "#475569" }}>
-        Login to continue using the SehatSync prototype.
-      </p>
-
-      {error && (
-        <p style={{ color: "#b91c1c", fontWeight: "600", marginTop: "20px" }}>
-          {error}
+    <main className="auth-page">
+      <section className="card auth-card">
+        <p className="eyebrow">SehatSync</p>
+        <h1 className="page-title">Login</h1>
+        <p className="page-subtitle">
+          Login to continue using the SehatSync prototype.
         </p>
-      )}
 
-      <form
-        onSubmit={handleSubmit}
-        style={{ display: "grid", gap: "12px", marginTop: "24px" }}
-      >
-        <input
-          name="email"
-          onChange={handleChange}
-          placeholder="Email"
-          required
-          style={{ padding: "12px" }}
-          type="email"
-          value={formData.email}
-        />
-        <input
-          name="password"
-          onChange={handleChange}
-          placeholder="Password"
-          required
-          style={{ padding: "12px" }}
-          type="password"
-          value={formData.password}
-        />
-        <button
-          disabled={isSubmitting}
-          style={{ padding: "12px", cursor: "pointer" }}
-          type="submit"
-        >
-          {isSubmitting ? "Logging in..." : "Login"}
-        </button>
-      </form>
+        {error && <p className="alert-error">{error}</p>}
 
-      <p style={{ marginTop: "20px" }}>
-        New patient? <Link to="/register">Create an account</Link>
-      </p>
+        <form className="form-grid" onSubmit={handleSubmit}>
+          <div className="form-field">
+            <label>Email</label>
+            <input
+              name="email"
+              onChange={handleChange}
+              placeholder="Email"
+              required
+              type="email"
+              value={formData.email}
+            />
+          </div>
+          <div className="form-field">
+            <label>Password</label>
+            <input
+              name="password"
+              onChange={handleChange}
+              placeholder="Password"
+              required
+              type="password"
+              value={formData.password}
+            />
+          </div>
+          <button disabled={isSubmitting} type="submit">
+            {isSubmitting ? "Logging in..." : "Login"}
+          </button>
+        </form>
+
+        <p className="muted" style={{ marginTop: "20px" }}>
+          New patient? <Link to="/register">Create an account</Link>
+        </p>
+      </section>
     </main>
   );
 }
